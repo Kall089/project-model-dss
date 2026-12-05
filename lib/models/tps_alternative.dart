@@ -1,3 +1,9 @@
+enum FillStatus {
+  kritis,
+  tinggi,
+  normal,
+}
+
 class TpsAlternative {
   final String id;
   final String name;
@@ -7,6 +13,8 @@ class TpsAlternative {
   final double c2Density;
   final double c3Distance;
   final double c4Congestion;
+  final double? latitude;
+  final double? longitude;
 
   const TpsAlternative({
     required this.id,
@@ -17,21 +25,30 @@ class TpsAlternative {
     required this.c2Density,
     required this.c3Distance,
     required this.c4Congestion,
+    this.latitude,
+    this.longitude,
   });
 
   List<double> get values => [c1Volume, c2Density, c3Distance, c4Congestion];
+  bool get hasCoordinates => latitude != null && longitude != null;
 
-  factory TpsAlternative.fromJson(Map<String, dynamic> json) {
-    return TpsAlternative(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      description: (json['description'] as String?) ?? '',
-      isCampusArea: (json['is_campus_area'] as bool? ?? true),
-      c1Volume: (json['c1_volume'] as num).toDouble(),
-      c2Density: (json['c2_density'] as num).toDouble(),
-      c3Distance: (json['c3_distance'] as num).toDouble(),
-      c4Congestion: (json['c4_congestion'] as num).toDouble(),
-    );
+  String get shortName => name.replaceFirst(RegExp(r'^TPS (Area )?'), '');
+
+  FillStatus get fillStatus {
+    if (c1Volume >= 80) return FillStatus.kritis;
+    if (c1Volume >= 60) return FillStatus.tinggi;
+    return FillStatus.normal;
+  }
+
+  String get fillStatusLabel {
+    switch (fillStatus) {
+      case FillStatus.kritis:
+        return 'Kritis';
+      case FillStatus.tinggi:
+        return 'Tinggi';
+      case FillStatus.normal:
+        return 'Normal';
+    }
   }
 
   TpsAlternative copyWith({
@@ -43,6 +60,9 @@ class TpsAlternative {
     double? c2Density,
     double? c3Distance,
     double? c4Congestion,
+    double? latitude,
+    double? longitude,
+    bool clearCoordinates = false,
   }) {
     return TpsAlternative(
       id: id ?? this.id,
@@ -53,6 +73,8 @@ class TpsAlternative {
       c2Density: c2Density ?? this.c2Density,
       c3Distance: c3Distance ?? this.c3Distance,
       c4Congestion: c4Congestion ?? this.c4Congestion,
+      latitude: clearCoordinates ? null : (latitude ?? this.latitude),
+      longitude: clearCoordinates ? null : (longitude ?? this.longitude),
     );
   }
 }

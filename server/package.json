@@ -1,0 +1,17 @@
+{
+  "name": "dss-sampah-jatinangor-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Server API + MySQL untuk DSS Prioritas Rute TPS Jatinangor (AHP-TOPSIS)",
+  "type": "module",
+  "scripts": {
+    "db:setup": "node --env-file-if-exists=.env scripts/setup-db.js",
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "dev": "node --watch --env-file-if-exists=.env src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.0"
+  }
+}

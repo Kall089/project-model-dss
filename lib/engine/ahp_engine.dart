@@ -32,6 +32,7 @@ class AhpEngine {
     if (n == 0) {
       throw ArgumentError('Matrix perbandingan AHP tidak boleh kosong.');
     }
+
     final columnSums = List<double>.filled(n, 0.0);
     for (int j = 0; j < n; j++) {
       double sum = 0.0;

@@ -1,0 +1,11 @@
+kode,tps,kawasan,zona,lat,lon,volume,kepadatan,jarak,aksesibilitas
+A1,TPS Area Ciseke,"Klaster Indekos Ciseke, Cikeruh",kampus,-6.9346,107.7765,95,5,6.5,5
+A2,TPS Area Hegarmanah,"Klaster Indekos Jl. Hegarmanah",kampus,-6.9387,107.7786,90,5,8.0,5
+A3,TPS Area Sayang,"Klaster Permukiman Desa Sayang",warga,-6.9472,107.7718,65,3,4.5,3
+A4,TPS Area Cikeruh,"Dusun Cikeruh, Jl. Kol. Ahmad Syam",warga,-6.9382,107.7720,58,3,7.2,3
+A5,TPS Pasar Sehat,"Pasar Sehat Jatinangor, Cikeruh",warga,-6.9318,107.7728,82,4,5.4,4
+A6,TPS Area Cibeusi,"Kawasan Kos Cibeusi & GKPN",kampus,-6.9410,107.7680,86,5,7.8,4
+A7,TPS Area Caringin,"Desa Caringin, Akses Utara Unpad",kampus,-6.9262,107.7695,74,4,6.1,3
+A8,TPS Area Jatiroke,"Permukiman Desa Jatiroke",warga,-6.9335,107.7615,52,3,8.6,2
+A9,TPS Area Cileles,"Desa Cileles, Barat Jatinangor",warga,-6.9478,107.7585,49,2,9.4,2
+A10,TPS Area Mekargalih,"Permukiman Desa Mekargalih",warga,-6.9455,107.7868,61,3,5.1,2
